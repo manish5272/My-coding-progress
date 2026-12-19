@@ -62,9 +62,9 @@ Joziah's manager is employee 6, who left the company because there is no row for
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 297 ms  
-**Memory:** 0B  
-**Submitted:** 2026-12-19T19:25:01.642Z  
+**Runtime:** 300 ms (beats 83.78%)  
+**Memory:** 0B (beats 100.00%)  
+**Submitted:** 2026-12-19T19:25:06.120Z  
 
 ```sql
 # Write your MySQL query statement below
@@ -75,7 +75,8 @@ manager_id not in
 ( 
     select employee_id 
     from Employees
-);
+)
+order by employee_id;
 ```
 
 ---
