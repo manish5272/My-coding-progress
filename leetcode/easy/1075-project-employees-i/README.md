@@ -83,13 +83,13 @@ Explanation: The average experience years for the first project is (3 + 2 + 1) /
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 98 ms  
-**Memory:** 0B  
-**Submitted:** 2026-12-20T20:01:22.604Z  
+**Runtime:** 454 ms (beats 84.71%)  
+**Memory:** 0B (beats 100.00%)  
+**Submitted:** 2026-12-20T20:01:26.716Z  
 
 ```sql
 # Write your MySQL query statement below
-select project_id , Avg(experience_years) as average_years
+select project_id , round(Avg(experience_years),2) as average_years
 from Project p left join Employee e
 on p.employee_id = e.employee_id
 
