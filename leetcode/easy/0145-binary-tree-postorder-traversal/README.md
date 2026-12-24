@@ -52,7 +52,7 @@ Given the `root` of a binary tree, return *the postorder traversal of its nodes
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
 **Memory:** 42.9 MB (beats 14.25%)  
-**Submitted:** 2026-12-24T18:35:11.980Z  
+**Submitted:** 2026-12-24T18:37:07.074Z  
 
 ```java
 /**
@@ -76,7 +76,7 @@ class Solution {
         ArrayList<Integer> list = new ArrayList<>();
 
         postOrder(root,list);
-        Collections.reverse(list);
+        
 
         return list;
     }
@@ -86,10 +86,11 @@ class Solution {
         if(node == null){
             return;
         }
-
-        list.add(node.val);
-        postOrder(node.right,list);
         postOrder(node.left,list);
+        postOrder(node.right,list);
+        list.add(node.val);
+        
+        
     }
 }
 ```
