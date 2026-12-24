@@ -19,7 +19,7 @@ class Solution {
         ArrayList<Integer> list = new ArrayList<>();
 
         postOrder(root,list);
-        Collections.reverse(list);
+        
 
         return list;
     }
@@ -29,9 +29,10 @@ class Solution {
         if(node == null){
             return;
         }
-
-        list.add(node.val);
-        postOrder(node.right,list);
         postOrder(node.left,list);
+        postOrder(node.right,list);
+        list.add(node.val);
+        
+        
     }
 }
