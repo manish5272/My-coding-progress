@@ -63,17 +63,19 @@ Explanation:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 73 ms  
-**Memory:** 0B  
-**Submitted:** 2026-12-28T11:45:56.908Z  
+**Runtime:** 422 ms (beats 20.42%)  
+**Memory:** 0B (beats 100.00%)  
+**Submitted:** 2026-12-28T11:48:59.249Z  
 
 ```sql
 # Write your MySQL query statement below
 select class
 from Courses
+
 group by class
-order by count(student) desc
-limit 1;
+having count(student) >= 5
+order by count(distinct student) desc
+
 ```
 
 ---
