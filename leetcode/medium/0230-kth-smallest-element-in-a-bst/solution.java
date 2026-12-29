@@ -14,64 +14,26 @@
  * }
  */
 class Solution {
-
-        Queue<TreeNode> q = new LinkedList<>();
-
+    int count = 0;
+    int result =-1;
     public int kthSmallest(TreeNode root, int k) {
-
-        if(root == null){
-            return 0;
-        }
-
-        TreeNode curr = root;
-        
-        q.offer(curr);
-
-        while(!q.isEmpty()){
-
-                curr= q.poll();
-
-                if(curr.val == k){
-                    return findCount(curr);
-                }
-                if(curr.left != null){
-                    
-                    q.offer(curr.left);
-                }
-                if(curr.right != null){
-                    q.offer(curr.right);
-                }
-
-        }
-
-
-        return 0;
-        
+        inorder(root,k);
+        return result;
     }
 
-    protected int findCount(TreeNode node){
+    public void inorder(TreeNode node,int k){
 
-        q.clear();
-
-        
-
-        q.offer(node);
-        int count =0;
-        while(!q.isEmpty()){
-
-           TreeNode curr = q.poll();
-
-            if(curr.left != null){
-                count++;
-                q.offer(curr.left);
-            }
-            if(curr.right != null){
-                count++;
-                q.offer(curr.right);
-            }
+        if(node == null || result != -1){
+            return;
         }
 
-        return count;
+        inorder(node.left,k);
+        count++;
+        if(count == k){
+            result = node.val;
+            return;
+        }
+        inorder(node.right,k);
 
     }
 }
