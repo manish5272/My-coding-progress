@@ -58,15 +58,15 @@ Explanation: Bob and George both have a condition that starts with DIAB1.
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 79 ms  
-**Memory:** 0B  
-**Submitted:** 2026-12-31T02:03:28.226Z  
+**Runtime:** 361 ms (beats 62.67%)  
+**Memory:** 0B (beats 100.00%)  
+**Submitted:** 2026-12-31T02:03:32.149Z  
 
 ```sql
 # Write your MySQL query statement below
 select patient_id , patient_name , conditions
 from Patients
-where conditions like "% DIAB1%" OR conditions like "%DIAB1%"
+where conditions like "DIAB1%" OR conditions like "% DIAB1%"
 ORDER BY patient_id asc;
 ```
 
